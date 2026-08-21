@@ -8,8 +8,9 @@
 | Paired singles | Early two-lane arithmetic only |
 | DOL / PPC32 BE ELF | Working for bounded loadable sections/segments and BSS |
 | Scheduler / VI / IRQ | Working deterministic approximation |
-| GX FIFO | Partial CP/XF/BP command parsing |
-| Software graphics | Constrained direct colored triangles |
+| CP MMIO / GX FIFO | Partial status/control MMIO and CP/XF/BP command parsing |
+| GX vertex input | Partial VCD/VAT direct position, normal, colors, and texcoords; indexed arrays not yet fetched |
+| Software graphics | Points, lines/strips, triangles/strips/fans, and quads with interpolated vertex color |
 | MMU/cache/exceptions | Not working (faults and syscall stop are diagnostic) |
 | IOS/IPC/DSP/audio/input/disc/NAND | Not implemented |
 | Commercial games | Not supported |

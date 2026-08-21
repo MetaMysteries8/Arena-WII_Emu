@@ -21,15 +21,19 @@ cmake --build build -j2
 ctest --test-dir build --output-on-failure
 ```
 
-## Run the synthetic Broadway + GX demonstration
+## Run bundled homebrew
+
+Three original, freely redistributable DOL programs and their complete generators are in [`homebrew/`](homebrew/README.md):
 
 ```sh
-python3 tools/make_demo_dol.py
-./arena-wii-emu run --headless --max-instructions 1000 \
-  --frame triangle.ppm tools/demo_triangle.dol
+./arena-wii-emu run --headless homebrew/bin/cpu_mailbox.dol
+./arena-wii-emu run --headless homebrew/bin/memory_alias.dol
+./arena-wii-emu run --headless --frame showcase.ppm homebrew/bin/gx_showcase.dol
 ```
 
-The generator creates a legal synthetic DOL containing 36 actual PowerPC instructions. The emulated program writes a BP command and triangle command to the emulated `0xCC008000` GX gather pipe. The parsed vertices are software-rasterized into `triangle.ppm`; this is not a prerecorded image or host-side demo shortcut.
+`gx_showcase.dol` contains 93 real PowerPC instructions. It configures GX VCD/VAT registers and writes triangle-strip and line-strip commands to the emulated `0xCC008000` gather pipe. Parsed vertices are software-rasterized into `showcase.ppm`; this is not a prerecorded image or host-side shortcut. Rebuild all DOLs reproducibly with `python3 homebrew/build_homebrew.py`.
+
+The older minimal triangle generator remains available as `tools/make_demo_dol.py`.
 
 Run a user-supplied legal homebrew executable:
 
@@ -42,4 +46,4 @@ Debugger commands: `step`, `regs`, `mem ADDRESS LENGTH`, `continue`, `quit`.
 
 ## Current limits
 
-Only a useful subset of Broadway instructions and GX is implemented. There is no MMU translation, cache model, IOS/Starlet, DSP/audio, input, texture/TEV, disc decryption, or retail compatibility. Unknown instructions stop with PC/opcode diagnostics rather than silently succeeding. See [compatibility](docs/COMPATIBILITY.md) and [research](docs/RESEARCH.md).
+Only a useful subset of Broadway instructions and GX is implemented. Direct GX positions, normals, colors, and texture coordinates are consumed according to VCD/VAT state, but indexed arrays and most pixel state remain incomplete. There is no MMU translation, cache model, IOS/Starlet, DSP/audio, input, texture/TEV, disc decryption, or retail compatibility. Unknown instructions stop with PC/opcode diagnostics rather than silently succeeding. See [compatibility](docs/COMPATIBILITY.md) and [research](docs/RESEARCH.md).
