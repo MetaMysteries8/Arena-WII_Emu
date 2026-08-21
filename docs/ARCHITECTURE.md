@@ -1,0 +1,7 @@
+# Architecture
+
+`System` owns all components and wires MMIO. `Bus` is the sole RAM/MMIO access path and performs big-endian conversion and bounds checks. `PpcInterpreter` fetches through the bus and keeps all architectural CPU state explicit. Loaders validate ranges before writing segments. `Scheduler` orders same-cycle events by insertion sequence, making tests deterministic. Devices raise typed causes through `InterruptController`.
+
+GX receives bytes only through its FIFO API/MMIO gather pipe. It incrementally parses command boundaries, stores CP/BP/XF state, computes vertex stride from VCD/VAT registers, consumes direct attributes, applies XF position matrix 0 when loaded, and rasterizes points, lines, quads, and triangle families into a 640×480 software EFB. Basic CP status/control registers are exposed at `0xCC000000`. PPM is presentation/export, not emulation input.
+
+The lightweight browser port in `web/core.js` is a dependency-free ES module with isolated `Memory`, `Broadway`, `GX`, and `WiiWebEmulator` classes. It implements enough of the same hardware contracts to execute every bundled DOL and rasterize the GX showcase into `ImageData`. Unsupported opcodes and formats throw diagnostics. Its stable SDK surface can later be backed by the broader C++ core compiled to WebAssembly without changing the page UI. The NAND directory picker currently validates local paths only; IOS/title execution is deliberately not bypassed.

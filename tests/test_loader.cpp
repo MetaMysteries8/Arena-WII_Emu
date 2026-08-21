@@ -1,0 +1,4 @@
+#include "test.hpp"
+#include "loader/loader.hpp"
+using namespace wii;static void put(std::vector<u8>&b,size_t o,u32 v){b[o]=u8(v>>24);b[o+1]=u8(v>>16);b[o+2]=u8(v>>8);b[o+3]=u8(v);}void t(){Bus bus;std::vector<u8>d(0x110);put(d,0,0x100);put(d,0x48,0x80004000);put(d,0x90,4);put(d,0xd8,0x80005000);put(d,0xdc,16);put(d,0xe0,0x80004000);put(d,0x100,0x3860002a);auto r=load_dol(bus,d);CHECK(r.entry==0x80004000);CHECK(bus.read32(r.entry)==0x3860002a);CHECK(bus.read32(0x80005000)==0);
+ std::vector<u8>e(0x104);e[0]=0x7f;e[1]='E';e[2]='L';e[3]='F';e[4]=1;e[5]=2;e[19]=20;put(e,24,0x80006000);put(e,28,52);e[43]=32;e[45]=1;put(e,52,1);put(e,56,0x100);put(e,60,0x80006000);put(e,68,4);put(e,72,8);put(e,76,5);put(e,0x100,0x44000002);auto q=load_elf(bus,e);CHECK(q.entry==0x80006000);CHECK(bus.read32(q.entry)==0x44000002);CHECK(bus.read32(q.entry+4)==0);}int main(){return report("bounded DOL and ELF loaders",t);}
