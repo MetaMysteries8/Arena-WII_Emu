@@ -10,3 +10,5 @@ user/
 /test_system
 tools/demo_triangle.dol
 /test_homebrew
+/web/node_modules/
+/_site/

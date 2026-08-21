@@ -1,0 +1,39 @@
+name: Deploy web emulator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  test-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test browser core
+        working-directory: web
+        run: npm test
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/web _site/homebrew/bin
+          cp index.html _site/index.html
+          cp web/index.html web/app.js web/core.js web/style.css _site/web/
+          cp homebrew/bin/*.dol _site/homebrew/bin/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

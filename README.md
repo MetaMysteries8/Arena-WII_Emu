@@ -44,6 +44,19 @@ Run a user-supplied legal homebrew executable:
 
 Debugger commands: `step`, `regs`, `mem ADDRESS LENGTH`, `continue`, `quit`.
 
+## Lightweight web port
+
+A dependency-free browser SDK and website are in [`web/`](web/SDK.md). It independently executes the three bundled DOLs in a JavaScript Broadway interpreter, models MEM1 aliases and the GX gather pipe, and presents the software framebuffer to a canvas.
+
+```sh
+cd web
+npm test
+npm run serve
+# open http://localhost:8080/web/
+```
+
+The page supports local DOL selection and local NAND-directory structure inspection. Files never leave the browser. It does **not** claim Wii Menu boot yet; see the on-page compatibility explanation and roadmap. A ready-to-copy GitHub Pages workflow is provided at `web/pages-workflow.yml`. Copy it to `.github/workflows/pages.yml` and enable Pages with **GitHub Actions** as the source for zero-server deployment.
+
 ## Current limits
 
 Only a useful subset of Broadway instructions and GX is implemented. Direct GX positions, normals, colors, and texture coordinates are consumed according to VCD/VAT state, but indexed arrays and most pixel state remain incomplete. There is no MMU translation, cache model, IOS/Starlet, DSP/audio, input, texture/TEV, disc decryption, or retail compatibility. Unknown instructions stop with PC/opcode diagnostics rather than silently succeeding. See [compatibility](docs/COMPATIBILITY.md) and [research](docs/RESEARCH.md).

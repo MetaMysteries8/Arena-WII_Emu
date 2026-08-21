@@ -13,4 +13,7 @@
 | Software graphics | Points, lines/strips, triangles/strips/fans, and quads with interpolated vertex color |
 | MMU/cache/exceptions | Not working (faults and syscall stop are diagnostic) |
 | IOS/IPC/DSP/audio/input/disc/NAND | Not implemented |
+| Web port | Working for bundled DOL CPU/memory/GX showcase; local file picker and canvas output |
+| NAND import | Browser structure detection only; no title decryption/mount yet |
+| Wii Menu | Not booting; requires user-owned dump plus major MMU/IOS/GX work |
 | Commercial games | Not supported |
