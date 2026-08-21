@@ -1,0 +1,3 @@
+#include "test.hpp"
+#include "gpu/gx.hpp"
+using namespace wii;void t(){GxProcessor g;std::vector<u8>f={0x61,0x4f,0x10,0x20,0x30,0x90,0x00,0x03};auto v=[&](s16 x,s16 y,u32 c){f.push_back(u8(x>>8));f.push_back(u8(x));f.push_back(u8(y>>8));f.push_back(u8(y));f.push_back(0);f.push_back(0);f.push_back(0);f.push_back(0);for(int q=3;q>=0;q--)f.push_back(u8(c>>(q*8)));};v(-100,-80,0xff0000ff);v(100,-80,0x00ff00ff);v(0,100,0x0000ffff);g.push(f);CHECK(g.stats().draw_calls==1);CHECK(g.stats().vertices==3);CHECK(g.framebuffer()[240*640+320]!=0xff102030);g.save_ppm("gx_test.ppm");std::cout<<"GPU TEST: GX commands="<<g.stats().commands<<" draw calls=1 vertices=3\n";}int main(){return report("GX FIFO software triangle",t);}

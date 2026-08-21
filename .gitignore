@@ -1,0 +1,11 @@
+/build/
+*.ppm
+user/
+/arena-wii-emu
+/test_bus
+/test_cpu
+/test_loader
+/test_scheduler
+/test_gx
+/test_system
+tools/demo_triangle.dol
